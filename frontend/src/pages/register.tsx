@@ -1,11 +1,24 @@
 import { Link } from 'react-router'
 
 export default function Register() {
+
+    async function register(formData: FormData) {
+        const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: formData.get('register-email'),
+                password: formData.get('register-password'),
+            })
+        })
+        console.log(response)
+    }
+
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="register-title">
         <h1 id="register-title">Konto erstellen</h1>
-        <form className="auth-form" onSubmit={(event) => event.preventDefault()}>
+        <form className="auth-form" action={register}>
           <div className="auth-field">
             <label htmlFor="registermail">E-Mail</label>
             <input type="email" name="register-email" id="registermail" autoComplete="email" required />

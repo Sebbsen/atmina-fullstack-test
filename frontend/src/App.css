@@ -73,6 +73,35 @@
   font-weight: 400;
 }
 
+.auth-password {
+  position: relative;
+}
+
+.auth-password input {
+  padding-inline-end: 3.5rem;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--auth-accent);
+  cursor: pointer;
+}
+
+.auth-password-toggle:hover {
+  background: var(--auth-background);
+}
+
 .auth-submit {
   margin-top: 4px;
   border-color: transparent;
@@ -85,6 +114,12 @@
 
 .auth-submit:hover {
   background: var(--auth-action-hover);
+}
+
+a.auth-submit {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
 }
 
 .auth-switch {
@@ -107,6 +142,7 @@
 }
 
 .auth-field input:focus-visible,
+.auth-password-toggle:focus-visible,
 .auth-submit:focus-visible,
 .auth-link:focus-visible {
   outline: 2px solid var(--auth-accent);

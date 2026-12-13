@@ -21,6 +21,7 @@ if ((attempt == 30)); then
 fi
 
 dotnet tool restore
+dotnet restore backend/backend.csproj
 dotnet ef database update --project backend
 npm --prefix frontend ci
 

@@ -5,6 +5,9 @@
 - Login per Cookie, eigener Register-Endpunkt fürs Namensfeld
   - .Net identity hatte keinen Namesfeld
 - Postgres lokal mit Docker Compose, Migrationen mit EF Core
+- Vite fürs Frontend gewählt
+  - Setup super einfach & schnell
+  - genrell sehr schnell, auch bei Hotreload etc.
 - Frontend ruft das Backend lokal über den Vite-Proxy auf
   - Vereinfacht die Abfragen
 

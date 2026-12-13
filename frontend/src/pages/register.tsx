@@ -12,6 +12,7 @@ export default function Register() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+                name: formData.get('register-name'),
                 email: formData.get('register-email'),
                 password: formData.get('register-password'),
             })
@@ -43,6 +44,10 @@ export default function Register() {
       <section className="auth-card" aria-labelledby="register-title">
         <h1 id="register-title">Konto erstellen</h1>
         <form className="auth-form" action={register}>
+          <div className="auth-field">
+            <label htmlFor="registername">Name</label>
+            <input type="text" name="register-name" id="registername" autoComplete="name" required />
+          </div>
           <div className="auth-field">
             <label htmlFor="registermail">E-Mail</label>
             <input type="email" name="register-email" id="registermail" autoComplete="email" required />

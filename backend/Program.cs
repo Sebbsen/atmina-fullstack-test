@@ -11,7 +11,7 @@ builder.Services.AddDbContext<AppDbContext>(
     options => options.UseNpgsql(connectionString));
 
 builder.Services.AddAuthorization();
-builder.Services.AddIdentityApiEndpoints<IdentityUser>()
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>() // use custom ApplicationUser with name field
     .AddEntityFrameworkStores<AppDbContext>();
 
 // Add services to the container.
@@ -37,6 +37,15 @@ else
 
 app.MapControllers();
 
-app.MapGroup("/api/auth").MapIdentityApi<IdentityUser>();
+app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>()
+    .Add(endpoint =>
+    {
+        if (endpoint is RouteEndpointBuilder route &&
+            route.RoutePattern.RawText?.Trim('/') == "api/auth/register")
+        {
+            endpoint.Metadata.Add(new SuppressMatchingMetadata()); // lässt ASP.NET Core die Route übenrspringen, damit er meine custom nimmt
+            endpoint.Metadata.Add(new ExcludeFromDescriptionAttribute()); // blendet es auch Swagger & OpenAPI aus
+        }
+    });
 
 app.Run();
